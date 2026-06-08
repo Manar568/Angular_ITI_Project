@@ -1,0 +1,32 @@
+<div class="container mt-5" style="max-width: 450px;">
+  <h3 class="fw-bold text-center mb-4">🔐 Login</h3>
+
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+    <div class="mb-3">
+      <label class="form-label">Email</label>
+      <input type="email" formControlName="email" class="form-control"
+             [class.is-valid]="email?.valid && email?.touched"
+             [class.is-invalid]="email?.invalid && email?.touched">
+      @if (email?.touched && email?.errors?.['required']) {
+        <div class="invalid-feedback d-block">Email is required.</div>
+      }
+    </div>
+
+    <div class="mb-4">
+      <label class="form-label">Password</label>
+      <input type="password" formControlName="password" class="form-control"
+             [class.is-valid]="password?.valid && password?.touched"
+             [class.is-invalid]="password?.invalid && password?.touched">
+      @if (password?.touched && password?.errors?.['required']) {
+        <div class="invalid-feedback d-block">Password is required.</div>
+      }
+    </div>
+
+    @if (errorMsg) {
+      <div class="alert alert-danger">{{ errorMsg }}</div>
+    }
+
+    <button type="submit" class="btn btn-primary w-100">Login</button>
+  </form>
+</div>

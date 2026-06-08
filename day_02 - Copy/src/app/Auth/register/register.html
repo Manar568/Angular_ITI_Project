@@ -1,0 +1,115 @@
+<div class="row d-flex justify-content-center mt-5">
+  <div class="col-6">
+    <!-- Reactive Form -->
+    <h5>Register Form</h5>
+
+    <div class="card p-3">
+<!-- i. Full Name, use: required, min length 5 validators 
+ii. Email, use required, Email validators and use pattern 
+iii. Mobile number use required, use mobile pattern validators 
+1. Show button (add another mobile), that will show new input with 
+the same pattern validation, and other button (remove) to remove 
+only additional numbers (Use Dynamic form building) 
+iv. Password : required, min length 6 
+v. Confirm Password : required and custom validator to match password 
+ -->
+<form [formGroup]="registerForm" (ngSubmit)="register()">
+    
+    <label for="">FullName</label>
+    <input type="text"  formControlName="fullName"   class="form-control mt-2" 
+    required minlength="5"
+     [class.is-valid]="fullName?.valid&&fullName?.touched"
+     [class.is-invalid]="fullName?.invalid&&fullName?.touched"
+     >
+
+     @if(fullName?.errors && fullName?.touched){
+      <div class="text-danger mt-1" style="font-size: 13px;">
+        <div >Full Name is required &  must be at least 5 characters.</div>
+    </div>
+     }
+
+    <label for="">Email</label>
+    <input type="email"  formControlName="email"    class="form-control mt-2" required
+    [class.is-valid]="email?.valid&&email?.touched"
+    [class.is-invalid]="email?.invalid&&email?.touched" 
+    >
+    @if(email?.invalid&&email?.touched){
+              <div class="text-danger mt-1" style="font-size: 13px;"> Email is required & must be a valid email address.</div>
+
+    }
+
+    <label for="">Mobile Number</label>
+    <input type="tel"  formControlName="phoneNumber"    class="form-control mt-2" required
+    [class.is-valid]="phoneNumber?.valid&&phoneNumber?.touched"
+    [class.is-invalid]="phoneNumber?.invalid&&phoneNumber?.touched"
+    >
+    @if(phoneNumber?.invalid&&phoneNumber?.touched){
+              <div class="text-danger mt-1" style="font-size: 13px;"> Mobile Number is required & must be a valid phone number.</div>
+    }
+
+    <label for="">Password</label>
+    <input type="password"  formControlName="password"    class="form-control mt-2" required minlength="6"
+    [class.is-valid]="password?.valid&&password?.touched"
+    [class.is-invalid]="password?.invalid&&password?.touched"
+    >
+    @if(password?.invalid&&password?.touched){
+              <div class="text-danger mt-1" style="font-size: 13px;"> Password is required & must be at least 6 characters.</div>
+    }
+
+    <label for="">Confirm Password</label>
+    <input type="password"  formControlName="confirmPassword"    class="form-control mt-2" required minlength="6"
+    [class.is-valid]="confirmPassword?.valid&&confirmPassword?.touched"
+    [class.is-invalid]="confirmPassword?.invalid&&confirmPassword?.touched "
+    >   
+    @if(confirmPassword?.invalid&&confirmPassword?.touched&&registerForm.errors?.['passwordMismatch']){
+              <div class="text-danger mt-1" style="font-size: 13px;"> Confirm Password is required & must match the password.</div>
+    }
+
+    @if (confirmPassword?.touched && registerForm.errors?.['passwordMismatch']) {
+  <div class="text-danger mt-1" style="font-size: 13px;">
+    Passwords do not match.
+  </div>
+}
+
+    <button class="btn btn-primary mt-3 w-100" type="submit" [disabled]="registerForm.invalid" (click)="onSubmit()">Register</button>
+<button type="reset" class="btn btn-secondary mt-3 w-100" (click)="onReset()">Reset</button>
+
+
+</form>
+
+
+
+
+
+
+  @if (submittedData) {
+    <div class="card mt-4 p-4 border-success">
+      <h5 class="fw-bold text-success mb-3">✅ Registered Successfully!</h5>
+      <p><strong>Name:</strong> {{ submittedData.fullName }}</p>
+      <p><strong>Email:</strong> {{ submittedData.email }}</p>
+      <p><strong>Mobile:</strong> {{ submittedData.phoneNumber }}</p>
+      <p><strong>Mobile:</strong> {{ submittedData.password }}</p>
+    </div>
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+     
+    </div>
+  </div>
+</div>

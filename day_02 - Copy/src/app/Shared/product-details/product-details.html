@@ -1,0 +1,36 @@
+@if (product) {
+  <div class="container mt-5">
+    <div class="card mx-auto p-4" style="max-width: 500px; border-radius: 20px;">
+
+      <img [src]="product.img"
+           class="img-fluid mb-3"
+           style="max-height: 200px; object-fit: contain;"
+           alt="{{ product.name }}">
+
+      <h4 class="fw-bold text-center">{{ product.name | uppercase }}</h4>
+      <hr>
+
+      <div class="d-flex justify-content-between mb-2">
+        <span class="text-muted">Price</span>
+        <span class="fw-semibold">{{ product.price | currency: 'EGP' }}</span>
+      </div>
+
+      <div class="d-flex justify-content-between mb-2">
+        <span class="text-muted">Quantity</span>
+        <span class="fw-semibold">{{ product.quantity }}</span>
+      </div>
+
+      <div class="d-flex justify-content-between mb-3">
+        <span class="text-muted">Category</span>
+        <span class="fw-semibold">#{{ product.categoryId }}</span>
+      </div>
+
+      <a routerLink="/products" class="btn btn-outline-secondary btn-sm">
+        ← Back to Products
+      </a>
+
+    </div>
+  </div>
+} @else {
+  <p class="text-center mt-5 text-danger">Product not found!</p>
+}

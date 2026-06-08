@@ -1,0 +1,83 @@
+
+
+<div class="card h-100" appAddBorderShadow appAppHoverCard [ngClass]="{
+        'bg-warning': productItem.quantity ===1
+      }">
+
+        <div class="bg-primary bg-opacity-10 d-flex align-items-center
+                    justify-content-center" style="height: 160px;">
+          <img [src]="productItem.img"
+               referrerpolicy="no-referrer"
+               class="img-fluid"
+               style="max-height:160px; object-fit:contain;"
+               alt="{{ productItem.name }}">
+        </div>
+
+        <div class="card-body p-3" >
+          <div class="d-flex justify-content-between align-items-start mb-1">
+            <h6 class="card-title mb-0 fw-semibold">{{ productItem.name | uppercase}}</h6>
+            <span class="text-primary fw-semibold ms-2">{{ productItem.price | currency: 'EGP'}}</span>
+          </div>
+
+          <p class="text-muted mb-3" style="font-size: 12px;">ID: {{ productItem.id }}</p>
+
+          <div class="d-flex flex-wrap gap-2 mb-3">
+            <span class="badge rounded-pill bg-primary bg-opacity-10 text-primary">
+              Category #{{ productItem.categoryId }}
+            </span>
+            <span class="badge rounded-pill bg-success bg-opacity-10 text-success">
+              In Stock
+            </span>
+          </div>
+
+          <hr class="my-2">
+
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="text-muted" style="font-size: 13px;">Quantity</span>
+
+            @switch(productItem.quantity){
+
+              @case(0){
+                         <span class="fw-semibold" style="font-size: 13px;" >out of stock</span>
+              }
+              @case(1){
+                      <span class="fw-semibold" style="font-size: 13px;" >last one item </span>
+
+              }
+              @case(2){
+                            <span class="fw-semibold" style="font-size: 13px;" >last two item </span>
+
+              }
+              @default{
+
+                            <span class="fw-semibold" style="font-size: 13px;">{{ productItem.quantity }} units</span>
+              }
+
+            }
+
+
+
+          </div>
+        </div>
+
+        <div class="card-footer bg-transparent border-top px-3 py-2">
+
+          @if(productItem.quantity>0)
+          {
+
+            <button class="btn btn-primary btn-sm w-100" (click)="decrease(productItem)">Buy</button>
+
+          }
+          @else
+          {
+
+            <button class="btn btn-primary btn-sm w-100 " disabled>Buy</button>
+          }
+          <br> <br>
+  <button class="btn btn-primary btn-sm w-100 " [routerLink]="['/products', productItem.id]" >Details</button>
+
+
+
+        </div>
+
+      </div>

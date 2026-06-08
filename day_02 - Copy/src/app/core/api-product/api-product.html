@@ -1,0 +1,50 @@
+<div class="container mt-4">
+  <h4 class="fw-bold mb-4">🛍️ Products</h4>
+
+
+
+  <div class="d-flex gap-2 mb-4">
+    <input
+      class="form-control"
+      type="text"
+      placeholder="Search by title..."
+      [(ngModel)]="searchTerm"
+      (keyup.enter)="onSearch()">
+    <button class="btn btn-primary px-4" (click)="onSearch()">
+      Search
+    </button>
+  </div>
+
+
+  
+
+  @if (isLoading) {
+    <div class="text-center mt-5">
+      <div class="spinner-border text-primary"></div>
+      <p class="mt-2">Loading products...</p>
+    </div>
+  } @else {
+    <div class="row g-4">
+      @for (product of products; track product.id) {
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100">
+
+            <img [src]="product.images[0]"
+                 class="card-img-top"
+                 style="height: 180px; object-fit: cover;"
+                 alt="{{ product.title }}">
+
+            <div class="card-body">
+              <h6 class="fw-semibold">{{ product.title }}</h6>
+              <p class="text-primary fw-bold">{{ product.price }} $</p>
+              <span class="badge bg-secondary">{{ product.category.name }}</span>
+            </div>
+
+          </div>
+        </div>
+      } @empty {
+        <div class="text-center text-danger mt-3">No Products Found!</div>
+      }
+    </div>
+  }
+</div>

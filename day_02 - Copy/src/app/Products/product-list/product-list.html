@@ -1,0 +1,14 @@
+<div class="row g-4">
+  @for (product of filteredProducts; track product.id) {
+    <div class="col-12 col-md-6 col-lg-4">
+      <app-product-card
+        [productItem]="product"
+        (decreased)="decrease($event)">
+      </app-product-card>
+    </div>
+  } @empty {
+    <div class="text-center bg-danger text-white p-3 mt-3">
+      No Products Found!
+    </div>
+  }
+</div>
